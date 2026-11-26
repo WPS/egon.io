@@ -93,6 +93,8 @@ $egon-theme: mat.m2-define-light-theme(
       accent: $egon-accent,
       warn: $egon-warn,
     ),
+    density: -1,
+    /* -1 = more compact, 0 = default, 1 = larger */
   )
 );
 
@@ -167,6 +169,16 @@ a {
         container-shape: 0,
       /* if height is changed, also change height of the toolbar in "settings" */
         header-collapsed-state-height: 40px,
+      /* default: 48px */
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      /* reduce vertical space taken up when the "properties" panel is extended: */
+        container-height: 46px,
+      /* default: 56px */ filled-with-label-container-padding-top: 16px,
+      /* default: 24px */ filled-with-label-container-padding-bottom: 0,
+      /* default: 8px */
     )
   );
 }
