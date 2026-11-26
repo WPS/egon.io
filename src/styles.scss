@@ -220,6 +220,7 @@ mat-dialog-actions.mdc-dialog__actions {
 
 .djs-context-pad.open {
   border: solid 1px #b9bcc6;
+  border-radius: 4px;
 }
 
 .djs-context-pad.open > .group {
@@ -401,6 +402,7 @@ mat-dialog-actions.mdc-dialog__actions {
 .djs-popup .djs-popup-header .entry.active {
   color: #a4d7e1;
   border: solid 1px #a4d7e1;
+  border-radius: 4px;
   background-color: #f7f7f8;
 }
 
@@ -442,8 +444,7 @@ g.djs-bendpoint.djs-dragging.bendpoint-dragging > * {
   left: 4px;
   overflow: hidden;
   background-color: #f7f7f8;
-  border: solid 1px #b9bcc6;
-  border-radius: 2px;
+
   box-sizing: border-box;
   user-select: none;
   -moz-user-select: none;
@@ -500,7 +501,7 @@ g.djs-bendpoint.djs-dragging.bendpoint-dragging > * {
 .djs-minimap .viewport-dom {
   position: absolute;
   border: solid 2px #0093ac;
-  border-radius: 2px;
+  border-radius: 4px;
   box-sizing: border-box;
   cursor: move;
 }
@@ -531,6 +532,7 @@ g.djs-bendpoint.djs-dragging.bendpoint-dragging > * {
 
 .autocomplete-items {
   border: 1px solid #b9bcc6;
+  border-radius: 4px;
   background-color: #f7f7f8;
 }
 
