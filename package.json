@@ -58,6 +58,8 @@
     "ts-archlint": "^0.23.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
-    "zip-build": "^1.8.0"
+    "zip-build": "^1.8.0",
+    "@emnapi/core": "^1.7.1",
+    "@emnapi/runtime": "^1.7.1"
   }
 }
