@@ -1,44 +1,35 @@
 @if (!isReplaying()) {
   <div>
     <button
-      type="button"
+      matButton
       [disabled]="!isReplayable()"
       [class.disabled]="!isReplayable()"
       id="buttonStartReplay"
-      class="headerButton"
       title="Start replay"
       (click)="startReplay.emit()"
     >
-      <span class="material-icons-outlined materialIconButton">
-        play_arrow
-      </span>
-      <div class="button-label">Replay</div>
+      <span class="material-icons-outlined buttonIcon"> play_arrow </span>
+      Replay
     </button>
 
     <button
-      type="button"
+      matButton
       id="buttonImport"
-      class="headerButton"
       title="Import story from file"
       onclick="document.getElementById('import').click()"
     >
-      <span class="material-icons-outlined materialIconButton">
-        file_upload
-      </span>
-      <div class="button-label">Import file</div>
+      <span class="material-icons-outlined buttonIcon"> file_upload </span>
+      Import file
     </button>
 
     <button
-      type="button"
+      matButton
       id="buttonUrlImport"
-      class="headerButton"
       title="Import story from URL"
       (click)="openImportFromUrlDialog.emit()"
     >
-      <span class="material-icons-outlined materialIconButton">
-        cloud_upload
-      </span>
-      <div class="button-label">Import URL</div>
+      <span class="material-icons-outlined buttonIcon"> cloud_upload </span>
+      Import URL
     </button>
 
     <input
@@ -50,123 +41,87 @@
       (change)="import.emit()"
     />
     <button
-      type="button"
+      matButton
       [disabled]="!hasDomainStory() && !hasTitle()"
       [class.disabled]="!hasDomainStory() && !hasTitle()"
-      class="headerButton"
       [class.dirty]="isDirty()"
       id="export"
       title="Export story as .egn, .svg or .png file"
       (click)="openDownloadDialog.emit()"
     >
-      <span class="material-icons-outlined materialIconButton">
-        file_download
-      </span>
-      <div class="button-label">Export</div>
+      <span class="material-icons-outlined buttonIcon"> file_download </span>
+      Export
     </button>
     <button
-      type="button"
+      matButton
       [disabled]="!hasDomainStory()"
       [class.disabled]="!hasDomainStory()"
-      class="headerButton"
       title="Change multiple labels at once"
       (click)="openLabelDictionary.emit()"
     >
-      <span class="material-icons-outlined materialIconButton">
-        spellcheck
-      </span>
-      <div class="button-label">Dictionary</div>
+      <span class="material-icons-outlined buttonIcon"> spellcheck </span>
+      Dictionary
     </button>
 
     <button
-      type="button"
-      class="headerButton"
+      matButton
       title="Create a new domain story"
       (click)="newStory.emit()"
     >
-      <span class="material-icons-outlined materialIconButton"> note_add </span>
-      <div class="button-label">New story</div>
+      <span class="material-icons-outlined buttonIcon"> note_add </span>
+      New story
     </button>
 
     <button
-      type="button"
-      class="headerButton"
+      matButton
       title="Change Icons and Settings"
       (click)="openSettings.emit()"
     >
-      <span class="material-icons-outlined materialIconButton"> settings </span>
-      <div class="button-label">Settings</div>
+      <span class="material-icons-outlined buttonIcon"> settings </span>
+      Settings
     </button>
 
     <button
-      type="button"
-      class="headerButton"
+      matButton
       title="Show keyboard shortcuts"
       (click)="showKeyboardShortCuts.emit()"
     >
-      <span class="material-icons-outlined materialIconButton"> keyboard </span>
-      <div class="button-label">Shortcuts</div>
+      <span class="material-icons-outlined buttonIcon"> keyboard </span>
+      Shortcuts
     </button>
   </div>
 } @else {
   <div class="replaying">
     @if (hasGroups()) {
       @if (showGroups()) {
-        <button
-          type="button"
-          class="headerButton"
-          title="Hide groups"
-          (click)="toggleGroups.emit()"
-        >
-          <span class="material-icons-outlined materialIconButton">
+        <button matButton title="Hide groups" (click)="toggleGroups.emit()">
+          <span class="material-icons-outlined buttonIcon">
             visibility_off
           </span>
-          <div class="button-label">Groups</div>
+          Hide groups
         </button>
       } @else {
-        <button
-          type="button"
-          class="headerButton"
-          title="Show groups"
-          (click)="toggleGroups.emit()"
-        >
-          <span class="material-icons-outlined materialIconButton">
-            visibility
-          </span>
-          <div class="button-label">Groups</div>
+        <button matButton title="Show groups" (click)="toggleGroups.emit()">
+          <span class="material-icons-outlined buttonIcon"> visibility </span>
+          Show groups
         </button>
       }
     }
     <button
-      type="button"
-      class="headerButton"
+      matButton
       title="Previous sentence"
       (click)="previousSentence.emit()"
     >
-      <span class="material-icons-outlined materialIconButton">
-        skip_previous
-      </span>
-      <div class="button-label">Prev.</div>
+      <span class="material-icons-outlined buttonIcon"> skip_previous </span>
+      Prev.
     </button>
-    <button
-      type="button"
-      class="headerButton"
-      title="Next sentence"
-      (click)="nextSentence.emit()"
-    >
-      <span class="material-icons-outlined materialIconButton">
-        skip_next
-      </span>
-      <div class="button-label">Next</div>
+    <button matButton title="Next sentence" (click)="nextSentence.emit()">
+      <span class="material-icons-outlined buttonIcon"> skip_next </span>
+      Next
     </button>
-    <button
-      type="button"
-      class="headerButton"
-      title="Stop replay"
-      (click)="stopReplay.emit()"
-    >
-      <span class="material-icons-outlined materialIconButton"> stop </span>
-      <div class="button-label">Stop</div>
+    <button matButton title="Stop replay" (click)="stopReplay.emit()">
+      <span class="material-icons-outlined buttonIcon"> stop </span>
+      Stop
     </button>
     <div class="sentences">Sentence: {{ sentenceDescription() }}</div>
   </div>

@@ -1,5 +1,5 @@
 .description {
-  min-height: 102px; /* but why? */
+  min-height: 84px;
 }
 
 ::ng-deep.isSelected button {
@@ -8,16 +8,24 @@
 
 .wrapper {
   display: grid;
-  grid-template-columns: 70% auto;
-  gap: 1rem;
+  grid-template-columns: 75% auto;
+  gap: 0.5rem;
 }
 
 .TitleAndDescription {
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
 }
 
 .Scope {
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
+}
+
+mat-form-field,
+mat-select {
+  font-size: small;
+  line-height: 1.3;
 }

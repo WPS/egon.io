@@ -93,6 +93,8 @@ $egon-theme: mat.m2-define-light-theme(
       accent: $egon-accent,
       warn: $egon-warn,
     ),
+    density: -1,
+    /* -1 = more compact, 0 = default, 1 = larger */
   )
 );
 
@@ -132,22 +134,6 @@ body {
   }
 }
 
-.headline {
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-
-.headerButton {
-  background-color: transparent;
-  border: none;
-  letter-spacing: 0.05em;
-}
-
-.headerButton:hover {
-  color: #0093ac;
-  cursor: pointer;
-}
-
 .spacer {
   flex: 1 1 auto;
 }
@@ -158,13 +144,6 @@ body {
 
 .mr-10 {
   margin-right: 10px !important;
-}
-
-.materialIconButton {
-  font-size: 24px !important;
-  padding-left: 5px;
-  padding-right: 5px;
-  margin-top: 9px;
 }
 
 .dense-8 {
@@ -181,6 +160,28 @@ a {
 }
 
 /* Material Design */
+
+:root {
+  @include mat.expansion-overrides(
+    (
+      header-indicator-color: black,
+      /* corner radius set to 0 to make extension panel look like the toolbar in "settings" */
+        container-shape: 0,
+      /* if height is changed, also change height of the toolbar in "settings" */
+        header-collapsed-state-height: 40px,
+      /* default: 48px */
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      /* reduce vertical space taken up when the "properties" panel is extended: */
+        container-height: 46px,
+      /* default: 56px */ filled-with-label-container-padding-top: 16px,
+      /* default: 24px */ filled-with-label-container-padding-bottom: 0,
+      /* default: 8px */
+    )
+  );
+}
 
 mat-dialog-actions.mdc-dialog__actions {
   padding: 0 24px 20px 24px;
@@ -219,6 +220,7 @@ mat-dialog-actions.mdc-dialog__actions {
 
 .djs-context-pad.open {
   border: solid 1px #b9bcc6;
+  border-radius: 4px;
 }
 
 .djs-context-pad.open > .group {
@@ -400,6 +402,7 @@ mat-dialog-actions.mdc-dialog__actions {
 .djs-popup .djs-popup-header .entry.active {
   color: #a4d7e1;
   border: solid 1px #a4d7e1;
+  border-radius: 4px;
   background-color: #f7f7f8;
 }
 
@@ -441,8 +444,7 @@ g.djs-bendpoint.djs-dragging.bendpoint-dragging > * {
   left: 4px;
   overflow: hidden;
   background-color: #f7f7f8;
-  border: solid 1px #b9bcc6;
-  border-radius: 2px;
+
   box-sizing: border-box;
   user-select: none;
   -moz-user-select: none;
@@ -499,7 +501,7 @@ g.djs-bendpoint.djs-dragging.bendpoint-dragging > * {
 .djs-minimap .viewport-dom {
   position: absolute;
   border: solid 2px #0093ac;
-  border-radius: 2px;
+  border-radius: 4px;
   box-sizing: border-box;
   cursor: move;
 }
@@ -530,6 +532,7 @@ g.djs-bendpoint.djs-dragging.bendpoint-dragging > * {
 
 .autocomplete-items {
   border: 1px solid #b9bcc6;
+  border-radius: 4px;
   background-color: #f7f7f8;
 }
 
