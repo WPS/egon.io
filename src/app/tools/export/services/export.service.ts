@@ -66,9 +66,9 @@ export class ExportService {
       this.propertiesService.title(), // TODO Check if domain-story-title is correct
       this.propertiesService.description(),
       currentConfigurationForExport ? currentConfigurationForExport.name : '',
-      this.propertiesService.getScope()?.pointInTime,
-      this.propertiesService.getScope()?.granularity,
-      this.propertiesService.getScope()?.domainPurity,
+      this.propertiesService.scope()?.pointInTime,
+      this.propertiesService.scope()?.granularity,
+      this.propertiesService.scope()?.domainPurity,
     );
 
     const esdmYamlFormat: EventSourceDomainYaml = {
