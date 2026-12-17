@@ -3,8 +3,12 @@
   gap: 0.5rem;
   padding-top: 0;
   padding-bottom: 0;
-  padding-right: 0;
+  padding-right: 8px;
   padding-left: 12px;
+}
+
+::ng-deep .mat-expansion-panel-body {
+  padding-bottom: 0.5rem !important;
 }
 
 .mat-expansion-panel-header-description {

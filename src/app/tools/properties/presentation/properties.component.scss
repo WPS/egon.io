@@ -1,5 +1,5 @@
 .description {
-  min-height: 88px;
+  min-height: 84px;
 }
 
 ::ng-deep.isSelected button {
@@ -22,4 +22,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+mat-form-field,
+mat-select {
+  font-size: small;
+  line-height: 1.3;
 }
